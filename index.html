@@ -4,6 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KoboStretch — Stretch Every Naira</title>
+<div class="generator-card">
+  <div class="header-row">
+    <h2 class="card-title">Viral Budget Tip Generator</h2>
+    <label class="link-toggle">
+      <input type="checkbox" id="includeLinkToggle" checked />
+      <span>Add link</span>
+    </label>
+  </div>
+
+  <label for="angleSelect" class="field-label">Pick an Angle</label>
+  <select id="angleSelect" class="angle-select">
+    <option value="survival">End-of-Week Survival</option>
+    <option value="transport">Transport & Chop</option>
+    <option value="payday">Payday Discipline</option>
+  </select>
+
+  <!-- Caption Preview Box -->
+  <div id="captionBox" class="caption-box">
+    <p id="captionText" class="caption-text">
+      If you have ₦15,000 for 5 days, spending ₦6,000 on day one is not confidence—it's a plot twist. Cap daily food &amp; transport first.
+    </p>
+    <p class="caption-tags">#KoboStretch #MoneyTipsNG</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-stack">
+    <div class="primary-row">
+      <button id="copyBtn" type="button" class="btn btn-primary">
+        Copy Caption
+      </button>
+      <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        WhatsApp
+      </a>
+    </div>
+
+    <button id="shuffleBtn" type="button" class="btn btn-secondary">
+      Shuffle Another Line
+    </button>
+  </div>
+</div>
   <style>
     :root {
       --bg: #0b1110;
