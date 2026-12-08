@@ -4,33 +4,498 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KoboStretch – Stretch Every Naira</title>
-  <!-- Put any <style> or CSS links here -->
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-border: #222d40;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --input-bg: #0f1520;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 48px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .brand-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Card Containers */
+    .card, .generator-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Calculator Inputs */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"],
+    .angle-select {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus,
+    .angle-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Breakdown Pills */
+    .breakdown-box {
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .daily-highlight {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--card-border);
+    }
+
+    .daily-highlight span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .daily-highlight strong {
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .split-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .split-row span:last-child {
+      font-weight: 600;
+    }
+
+    /* Link Toggle */
+    .link-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .link-toggle input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Caption Preview Box */
+    .caption-box {
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .caption-text {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .caption-tags {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Action Buttons */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-refresh {
+      background-color: #1f2937;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-refresh:hover {
+      background-color: #283548;
+    }
+
+    .btn-copy {
+      background-color: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background-color: var(--whatsapp);
+      color: #052e16;
+      font-size: 0.96rem;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body>
-  <div class="generator-card">
-    <div class="header-row">
-      <h2 class="card-title">Viral Budget Caption</h2>
-      <label class="link-toggle">
-        <input type="checkbox" id="includeLink" />
-        <span>Add link</span>
-      </label>
-    </div>
+  <main class="app-container">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <span class="brand-badge">Smart Naira Planner</span>
+      <h1>KoboStretch</h1>
+      <p>Stretch every Naira till payday without stress.</p>
+    </header>
 
-    <label for="angleSelect" class="field-label">Choose angle</label>
-    <select id="angleSelect" class="angle-select">
-      <option value="survival">End-of-Week Survival</option>
-      <option value="transport">Transport & Hustle</option>
-      <option value="payday">Payday Discipline</option>
-    </select>
+    <!-- Budget Stretch Calculator -->
+    <section class="card">
+      <div class="header-row">
+        <h2 class="card-title">Quick Naira Splitter</h2>
+      </div>
 
-    <!-- Caption Preview Box -->
-    <div id="captionBox" class="caption-box">
-      <p id="captionText" class="caption-text">
-        If you have ₦15,000 for 5 days, split it carefully...
-      </p>
-      <p class="caption-tags">#KoboStretch</p>
-    </div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="amountInput" class="field-label">Amount (₦)</label>
+          <input type="number" id="amountInput" value="15000" min="500" step="500" />
+        </div>
+        <div class="input-group">
+          <label for="daysInput" class="field-label">Days to Stretch</label>
+          <input type="number" id="daysInput" value="5" min="1" max="31" />
+        </div>
+      </div>
 
-    <!-- Action Buttons -->
-    <div class="action-stack">
-      <!-- Keep the rest of your buttons and code below here -->
+      <div class="breakdown-box">
+        <div class="daily-highlight">
+          <span>Safe Daily Limit</span>
+          <strong id="dailyLimit">₦3,000 / day</strong>
+        </div>
+        <div class="split-row">
+          <span>Transport & Essentials (45%)</span>
+          <span id="transportSplit">₦6,750</span>
+        </div>
+        <div class="split-row">
+          <span>Food & Data (40%)</span>
+          <span id="foodSplit">₦6,000</span>
+        </div>
+        <div class="split-row">
+          <span>Emergency Buffer (15%)</span>
+          <span id="bufferSplit">₦2,250</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Viral Budget Caption & WhatsApp Share Card -->
+    <section class="generator-card">
+      <div class="header-row">
+        <h2 class="card-title">Viral Budget Caption</h2>
+        <label class="link-toggle">
+          <input type="checkbox" id="includeLink" checked />
+          <span>Add link</span>
+        </label>
+      </div>
+
+      <label for="angleSelect" class="field-label">Select Caption Angle</label>
+      <select id="angleSelect" class="angle-select">
+        <option value="survival">End-of-Week Survival</option>
+        <option value="transport">Transport & Hustle</option>
+        <option value="payday">Payday Discipline</option>
+      </select>
+
+      <!-- Caption Preview Box -->
+      <div id="captionBox" class="caption-box">
+        <p id="captionText" class="caption-text"></p>
+        <p id="captionTags" class="caption-tags">#KoboStretch #NairaSmart #MoneyDiscipline</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-stack">
+        <div class="primary-row">
+          <button type="button" id="newCaptionBtn" class="btn-refresh">↻ New Angle</button>
+          <button type="button" id="copyBtn" class="btn-copy">Copy Text</button>
+        </div>
+        <button type="button" id="whatsappBtn" class="btn-whatsapp">
+          Share to WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <p class="footer-note">Built for smart daily money moves • KoboStretch</p>
+  </main>
+
+  <script>
+    const amountInput = document.getElementById("amountInput");
+    const daysInput = document.getElementById("daysInput");
+    const dailyLimitEl = document.getElementById("dailyLimit");
+    const transportSplitEl = document.getElementById("transportSplit");
+    const foodSplitEl = document.getElementById("foodSplit");
+    const bufferSplitEl = document.getElementById("bufferSplit");
+
+    const angleSelect = document.getElementById("angleSelect");
+    const includeLinkCheckbox = document.getElementById("includeLink");
+    const captionTextEl = document.getElementById("captionText");
+    const captionTagsEl = document.getElementById("captionTags");
+    const newCaptionBtn = document.getElementById("newCaptionBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+
+    let variationIndex = 0;
+
+    function formatNaira(value) {
+      return "₦" + Math.round(value).toLocaleString("en-NG");
+    }
+
+    function getBudgetNumbers() {
+      const amount = Math.max(0, Number(amountInput.value) || 0);
+      const days = Math.max(1, Number(daysInput.value) || 1);
+      const daily = amount / days;
+      const transport = amount * 0.45;
+      const food = amount * 0.40;
+      const buffer = amount * 0.15;
+
+      return { amount, days, daily, transport, food, buffer };
+    }
+
+    function getCaptionTemplates() {
+      const { amount, days, daily, transport, food, buffer } = getBudgetNumbers();
+      const amtStr = formatNaira(amount);
+      const dailyStr = formatNaira(daily);
+      const transStr = formatNaira(transport);
+      const foodStr = formatNaira(food);
+      const bufStr = formatNaira(buffer);
+
+      return {
+        survival: [
+          `If you have ${amtStr} for ${days} days, lock your daily spending at ${dailyStr}.\n\n• Transport & Essentials: ${transStr}\n• Food & Data: ${foodStr}\n• Emergency Buffer: ${bufStr}\n\nNo impulse transfers till alert drops.`,
+          `Surviving ${days} days on ${amtStr} isn't luck—it's structure.\n\nCap today at ${dailyStr}. Keep ${bufStr} untouched for emergencies, and don't let "small ₦1,000" finish your balance early.`,
+          `${amtStr} divided by ${days} days = ${dailyStr} max per day.\n\nOnce you cross ${dailyStr} today, you're borrowing from tomorrow's peace of mind.`
+        ],
+        transport: [
+          `Before you step out with ${amtStr} for the next ${days} days, separate ${transStr} for transport first.\n\nYour daily ceiling is ${dailyStr}. Protect your movement so you don't get stranded mid-week.`,
+          `Hustle rule: Transport takes priority.\n\nOut of ${amtStr} for ${days} days, lock ${transStr} for movement, ${foodStr} for food/data, and keep ${dailyStr} as your strict daily cap.`,
+          `When fuel and bus fares are unpredictable, ${amtStr} for ${days} days needs a plan: ${dailyStr}/day max, and ${bufStr} kept strictly as backup.`
+        ],
+        payday: [
+          `Payday discipline: Don't celebrate for 3 days and suffer for 27.\n\nStretching ${amtStr} across ${days} days means ${dailyStr}/day—with ${bufStr} saved before spending a kobo.`,
+          `Rich habits start with small numbers. Managing ${amtStr} over ${days} days at ${dailyStr}/day builds the exact discipline needed for millions.`,
+          `Before buying cravings with your ${amtStr}, divide it by ${days} days (${dailyStr}/day). Control the kobo, and the Naira will respect you.`
+        ]
+      };
+    }
+
+    function updateCalculatorAndCaption() {
+      const { daily, transport, food, buffer } = getBudgetNumbers();
+
+      dailyLimitEl.textContent = `${formatNaira(daily)} / day`;
+      transportSplitEl.textContent = formatNaira(transport);
+      foodSplitEl.textContent = formatNaira(food);
+      bufferSplitEl.textContent = formatNaira(buffer);
+
+      const angle = angleSelect.value;
+      const templates = getCaptionTemplates()[angle];
+      const chosenCaption = templates[variationIndex % templates.length];
+
+      captionTextEl.textContent = chosenCaption;
+    }
+
+    function buildFullShareMessage() {
+      const body = captionTextEl.textContent.trim();
+      const tags = captionTagsEl.textContent.trim();
+      const appUrl = window.location.href;
+
+      if (includeLinkCheckbox.checked && appUrl.startsWith("http")) {
+        return `${body}\n\n${tags}\nCalculate yours here: ${appUrl}`;
+      }
+      return `${body}\n\n${tags}`;
+    }
+
+    // Event Listeners
+    amountInput.addEventListener("input", updateCalculatorAndCaption);
+    daysInput.addEventListener("input", updateCalculatorAndCaption);
+
+    angleSelect.addEventListener("change", () => {
+      variationIndex = 0;
+      updateCalculatorAndCaption();
+    });
+
+    newCaptionBtn.addEventListener("click", () => {
+      variationIndex += 1;
+      updateCalculatorAndCaption();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const fullText = buildFullShareMessage();
+      try {
+        await navigator.clipboard.writeText(fullText);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 1800);
+      } catch (err) {
+        alert("Could not copy automatically. Please select and copy the text box.");
+      }
+    });
+
+    whatsappBtn.addEventListener("click", () => {
+      const fullText = buildFullShareMessage();
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Initial render on page load
+    updateCalculatorAndCaption();
+  </script>
+</body>
+</html>
