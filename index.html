@@ -3,499 +3,371 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoboStretch – Stretch Every Naira</title>
+  <title>KoboStretch — Viral Budget Caption Generator</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-border: #222d40;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --whatsapp: #25d366;
-      --whatsapp-hover: #1ebe5d;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --input-bg: #0f1520;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --border: #e5e7eb;
+      --accent-bg: #ecfdf5;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text-main);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 20px 16px 48px;
+      align-items: flex-start;
+      padding: 24px 16px 80px;
     }
 
-    .app-container {
+    .container {
       width: 100%;
-      max-width: 460px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
     }
 
-    /* Brand Header */
-    .brand-header {
-      text-align: center;
-      padding: 8px 0 4px;
+    header {
+      margin-bottom: 20px;
     }
 
-    .brand-badge {
+    .badge {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent);
-      font-size: 0.75rem;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
 
-    .brand-header h1 {
-      font-size: 1.75rem;
+    h1 {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
     }
 
-    .brand-header p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
       margin-top: 4px;
     }
 
-    /* Card Containers */
-    .card, .generator-card {
-      background-color: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    .control-group {
+      margin-bottom: 16px;
     }
 
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* Calculator Inputs */
-    .input-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    label.field-label {
       display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
-    input[type="number"],
-    .angle-select {
+    select,
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
-      background-color: var(--input-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      background-color: #fff;
+      color: var(--text);
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input[type="number"]:focus,
-    .angle-select:focus {
-      border-color: var(--accent);
+    select:focus,
+    input:focus {
+      border-color: var(--primary);
     }
 
-    /* Breakdown Pills */
-    .breakdown-box {
-      background-color: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 14px;
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checkbox-row {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 10px;
-    }
-
-    .daily-highlight {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--card-border);
-    }
-
-    .daily-highlight span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .daily-highlight strong {
-      font-size: 1.25rem;
-      color: var(--accent);
-    }
-
-    .split-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-    }
-
-    .split-row span:first-child {
-      color: var(--text-muted);
-    }
-
-    .split-row span:last-child {
-      font-weight: 600;
-    }
-
-    /* Link Toggle */
-    .link-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      padding: 12px 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       cursor: pointer;
       user-select: none;
     }
 
-    .link-toggle input[type="checkbox"] {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
       cursor: pointer;
     }
 
-    /* Caption Preview Box */
-    .caption-box {
-      background-color: var(--input-bg);
-      border: 1px solid var(--card-border);
+    .checkbox-row span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .link-input-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .link-input-wrap.active {
+      display: block;
+    }
+
+    .preview-box {
+      margin-top: 20px;
+      background: var(--accent-bg);
+      border: 1.5px dashed #a7f3d0;
       border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-      margin-bottom: 16px;
+      padding: 16px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .preview-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
     }
 
     .caption-text {
-      font-size: 0.94rem;
+      font-size: 15px;
       line-height: 1.55;
-      color: var(--text-main);
+      color: #064e3b;
       white-space: pre-line;
-      margin-bottom: 10px;
+      word-break: break-word;
     }
 
-    .caption-tags {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    /* Action Buttons */
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .primary-row {
+    .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 16px;
     }
 
     button {
-      border: none;
-      border-radius: 10px;
-      padding: 13px 14px;
-      font-size: 0.92rem;
+      padding: 13px 16px;
+      font-size: 15px;
       font-weight: 700;
+      border-radius: 10px;
+      border: none;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      transition: transform 0.1s, background-color 0.2s;
     }
 
     button:active {
       transform: scale(0.98);
     }
 
-    .btn-refresh {
-      background-color: #1f2937;
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
     }
 
-    .btn-refresh:hover {
-      background-color: #283548;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    .btn-copy {
-      background-color: var(--accent);
-      color: #052e16;
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
-    .btn-copy:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-whatsapp {
-      width: 100%;
-      background-color: var(--whatsapp);
-      color: #052e16;
-      font-size: 0.96rem;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: var(--whatsapp-hover);
-    }
-
-    .footer-note {
+    .toast {
+      margin-top: 12px;
       text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <main class="app-container">
-    <!-- Brand Header -->
-    <header class="brand-header">
-      <span class="brand-badge">Smart Naira Planner</span>
-      <h1>KoboStretch</h1>
-      <p>Stretch every Naira till payday without stress.</p>
+  <main class="container">
+    <header>
+      <span class="badge">#KoboStretch</span>
+      <h1>Viral Budget Caption</h1>
+      <p class="subtitle">Generate relatable Nigerian money-stretching hooks in seconds.</p>
     </header>
 
-    <!-- Budget Stretch Calculator -->
-    <section class="card">
-      <div class="header-row">
-        <h2 class="card-title">Quick Naira Splitter</h2>
-      </div>
-
-      <div class="input-grid">
-        <div class="input-group">
-          <label for="amountInput" class="field-label">Amount (₦)</label>
-          <input type="number" id="amountInput" value="15000" min="500" step="500" />
-        </div>
-        <div class="input-group">
-          <label for="daysInput" class="field-label">Days to Stretch</label>
-          <input type="number" id="daysInput" value="5" min="1" max="31" />
-        </div>
-      </div>
-
-      <div class="breakdown-box">
-        <div class="daily-highlight">
-          <span>Safe Daily Limit</span>
-          <strong id="dailyLimit">₦3,000 / day</strong>
-        </div>
-        <div class="split-row">
-          <span>Transport & Essentials (45%)</span>
-          <span id="transportSplit">₦6,750</span>
-        </div>
-        <div class="split-row">
-          <span>Food & Data (40%)</span>
-          <span id="foodSplit">₦6,000</span>
-        </div>
-        <div class="split-row">
-          <span>Emergency Buffer (15%)</span>
-          <span id="bufferSplit">₦2,250</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Viral Budget Caption & WhatsApp Share Card -->
-    <section class="generator-card">
-      <div class="header-row">
-        <h2 class="card-title">Viral Budget Caption</h2>
-        <label class="link-toggle">
-          <input type="checkbox" id="includeLink" checked />
-          <span>Add link</span>
-        </label>
-      </div>
-
-      <label for="angleSelect" class="field-label">Select Caption Angle</label>
-      <select id="angleSelect" class="angle-select">
+    <div class="control-group">
+      <label class="field-label" for="angleSelect">Choose angle</label>
+      <select id="angleSelect">
         <option value="survival">End-of-Week Survival</option>
-        <option value="transport">Transport & Hustle</option>
-        <option value="payday">Payday Discipline</option>
+        <option value="salary">Waiting for Salary Alert</option>
+        <option value="student">Student / Campus Sapa Mode</option>
+        <option value="fuel">Transport & Fuel Reality</option>
+        <option value="discipline">Soft Life vs. Savings Discipline</option>
       </select>
+    </div>
 
-      <!-- Caption Preview Box -->
-      <div id="captionBox" class="caption-box">
-        <p id="captionText" class="caption-text"></p>
-        <p id="captionTags" class="caption-tags">#KoboStretch #NairaSmart #MoneyDiscipline</p>
+    <div class="row control-group">
+      <div>
+        <label class="field-label" for="amountInput">Amount (₦)</label>
+        <input type="number" id="amountInput" value="15000" min="500" step="500" />
       </div>
+      <div>
+        <label class="field-label" for="daysInput">Days</label>
+        <input type="number" id="daysInput" value="5" min="1" max="31" />
+      </div>
+    </div>
 
-      <!-- Action Buttons -->
-      <div class="action-stack">
-        <div class="primary-row">
-          <button type="button" id="newCaptionBtn" class="btn-refresh">↻ New Angle</button>
-          <button type="button" id="copyBtn" class="btn-copy">Copy Text</button>
-        </div>
-        <button type="button" id="whatsappBtn" class="btn-whatsapp">
-          Share to WhatsApp
-        </button>
+    <div class="control-group">
+      <label class="checkbox-row" for="addLinkCheck">
+        <input type="checkbox" id="addLinkCheck" />
+        <span>Add link to caption</span>
+      </label>
+      <div class="link-input-wrap" id="linkInputWrap">
+        <input
+          type="text"
+          id="customLinkInput"
+          value="https://kobostretch.netlify.app"
+          placeholder="Paste your link here..."
+        />
       </div>
+    </div>
+
+    <section class="preview-box" aria-live="polite">
+      <div class="preview-header">
+        <span class="preview-title">Caption Preview</span>
+      </div>
+      <div class="caption-text" id="captionOutput"></div>
     </section>
 
-    <p class="footer-note">Built for smart daily money moves • KoboStretch</p>
+    <div class="actions">
+      <button type="button" class="btn-secondary" id="shuffleBtn">New Hook</button>
+      <button type="button" class="btn-primary" id="copyBtn">Copy Caption</button>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
   </main>
 
   <script>
-    const amountInput = document.getElementById("amountInput");
-    const daysInput = document.getElementById("daysInput");
-    const dailyLimitEl = document.getElementById("dailyLimit");
-    const transportSplitEl = document.getElementById("transportSplit");
-    const foodSplitEl = document.getElementById("foodSplit");
-    const bufferSplitEl = document.getElementById("bufferSplit");
+    const templates = {
+      survival: [
+        (amt, days) => `If you have ₦${amt} for ${days} days, split it carefully before weekend temptations start...\n\nTransport first, food second, data last.`,
+        (amt, days) => `₦${amt} to survive ${days} days in this economy is not magic—it’s pure discipline.\n\nNo impulse shawarma, no random transfers.`,
+        (amt, days) => `Be honest: if ₦${amt} enters your account right now, how are you stretching it across ${days} days without borrowing?`
+      ],
+      salary: [
+        (amt, days) => `${days} days to salary and all that’s left in the account is ₦${amt}.\n\nEvery naira now has a job description.`,
+        (amt, days) => `Stretching ₦${amt} for ${days} days until alert drops is an extreme sport.\n\nCook at home or perish.`
+      ],
+      student: [
+        (amt, days) => `Campus survival math: ₦${amt} divided by ${days} days.\n\nOne wrong craving and you’re drinking garri till next week.`,
+        (amt, days) => `When your upkeep is down to ₦${amt} for ${days} days, suddenly every outing becomes "I’m busy studying."`
+      ],
+      fuel: [
+        (amt, days) => `With today’s transport prices, stretching ₦${amt} across ${days} days requires proper route planning.\n\nAvoid unnecessary waka.`,
+        (amt, days) => `₦${amt} for ${days} days? Half is going to movement, the rest is strictly essentials.`
+      ],
+      discipline: [
+        (amt, days) => `You don’t need millions to build discipline. Start by managing ₦${amt} cleanly for ${days} days without touching savings.`,
+        (amt, days) => `Treat ₦${amt} like a mini-budget for the next ${days} days. Track every single debit.`
+      ]
+    };
 
     const angleSelect = document.getElementById("angleSelect");
-    const includeLinkCheckbox = document.getElementById("includeLink");
-    const captionTextEl = document.getElementById("captionText");
-    const captionTagsEl = document.getElementById("captionTags");
-    const newCaptionBtn = document.getElementById("newCaptionBtn");
+    const amountInput = document.getElementById("amountInput");
+    const daysInput = document.getElementById("daysInput");
+    const addLinkCheck = document.getElementById("addLinkCheck");
+    const linkInputWrap = document.getElementById("linkInputWrap");
+    const customLinkInput = document.getElementById("customLinkInput");
+    const captionOutput = document.getElementById("captionOutput");
+    const shuffleBtn = document.getElementById("shuffleBtn");
     const copyBtn = document.getElementById("copyBtn");
-    const whatsappBtn = document.getElementById("whatsappBtn");
+    const toastMsg = document.getElementById("toastMsg");
 
-    let variationIndex = 0;
+    let hookIndex = 0;
 
-    function formatNaira(value) {
-      return "₦" + Math.round(value).toLocaleString("en-NG");
+    function formatNumber(num) {
+      const n = Number(num) || 0;
+      return n.toLocaleString("en-NG");
     }
 
-    function getBudgetNumbers() {
-      const amount = Math.max(0, Number(amountInput.value) || 0);
-      const days = Math.max(1, Number(daysInput.value) || 1);
-      const daily = amount / days;
-      const transport = amount * 0.45;
-      const food = amount * 0.40;
-      const buffer = amount * 0.15;
-
-      return { amount, days, daily, transport, food, buffer };
-    }
-
-    function getCaptionTemplates() {
-      const { amount, days, daily, transport, food, buffer } = getBudgetNumbers();
-      const amtStr = formatNaira(amount);
-      const dailyStr = formatNaira(daily);
-      const transStr = formatNaira(transport);
-      const foodStr = formatNaira(food);
-      const bufStr = formatNaira(buffer);
-
-      return {
-        survival: [
-          `If you have ${amtStr} for ${days} days, lock your daily spending at ${dailyStr}.\n\n• Transport & Essentials: ${transStr}\n• Food & Data: ${foodStr}\n• Emergency Buffer: ${bufStr}\n\nNo impulse transfers till alert drops.`,
-          `Surviving ${days} days on ${amtStr} isn't luck—it's structure.\n\nCap today at ${dailyStr}. Keep ${bufStr} untouched for emergencies, and don't let "small ₦1,000" finish your balance early.`,
-          `${amtStr} divided by ${days} days = ${dailyStr} max per day.\n\nOnce you cross ${dailyStr} today, you're borrowing from tomorrow's peace of mind.`
-        ],
-        transport: [
-          `Before you step out with ${amtStr} for the next ${days} days, separate ${transStr} for transport first.\n\nYour daily ceiling is ${dailyStr}. Protect your movement so you don't get stranded mid-week.`,
-          `Hustle rule: Transport takes priority.\n\nOut of ${amtStr} for ${days} days, lock ${transStr} for movement, ${foodStr} for food/data, and keep ${dailyStr} as your strict daily cap.`,
-          `When fuel and bus fares are unpredictable, ${amtStr} for ${days} days needs a plan: ${dailyStr}/day max, and ${bufStr} kept strictly as backup.`
-        ],
-        payday: [
-          `Payday discipline: Don't celebrate for 3 days and suffer for 27.\n\nStretching ${amtStr} across ${days} days means ${dailyStr}/day—with ${bufStr} saved before spending a kobo.`,
-          `Rich habits start with small numbers. Managing ${amtStr} over ${days} days at ${dailyStr}/day builds the exact discipline needed for millions.`,
-          `Before buying cravings with your ${amtStr}, divide it by ${days} days (${dailyStr}/day). Control the kobo, and the Naira will respect you.`
-        ]
-      };
-    }
-
-    function updateCalculatorAndCaption() {
-      const { daily, transport, food, buffer } = getBudgetNumbers();
-
-      dailyLimitEl.textContent = `${formatNaira(daily)} / day`;
-      transportSplitEl.textContent = formatNaira(transport);
-      foodSplitEl.textContent = formatNaira(food);
-      bufferSplitEl.textContent = formatNaira(buffer);
-
+    function renderCaption() {
       const angle = angleSelect.value;
-      const templates = getCaptionTemplates()[angle];
-      const chosenCaption = templates[variationIndex % templates.length];
+      const amt = formatNumber(amountInput.value || 15000);
+      const days = Math.max(1, Number(daysInput.value) || 5);
+      const list = templates[angle];
+      const text = list[hookIndex % list.length](amt, days);
 
-      captionTextEl.textContent = chosenCaption;
-    }
-
-    function buildFullShareMessage() {
-      const body = captionTextEl.textContent.trim();
-      const tags = captionTagsEl.textContent.trim();
-      const appUrl = window.location.href;
-
-      if (includeLinkCheckbox.checked && appUrl.startsWith("http")) {
-        return `${body}\n\n${tags}\nCalculate yours here: ${appUrl}`;
+      let finalCaption = text;
+      if (addLinkCheck.checked && customLinkInput.value.trim()) {
+        finalCaption += `\n\nTry it here: ${customLinkInput.value.trim()}`;
       }
-      return `${body}\n\n${tags}`;
+      finalCaption += `\n\n#KoboStretch`;
+      captionOutput.textContent = finalCaption;
     }
-
-    // Event Listeners
-    amountInput.addEventListener("input", updateCalculatorAndCaption);
-    daysInput.addEventListener("input", updateCalculatorAndCaption);
 
     angleSelect.addEventListener("change", () => {
-      variationIndex = 0;
-      updateCalculatorAndCaption();
+      hookIndex = 0;
+      renderCaption();
     });
 
-    newCaptionBtn.addEventListener("click", () => {
-      variationIndex += 1;
-      updateCalculatorAndCaption();
+    amountInput.addEventListener("input", renderCaption);
+    daysInput.addEventListener("input", renderCaption);
+    customLinkInput.addEventListener("input", renderCaption);
+
+    addLinkCheck.addEventListener("change", () => {
+      linkInputWrap.classList.toggle("active", addLinkCheck.checked);
+      renderCaption();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      hookIndex++;
+      renderCaption();
     });
 
     copyBtn.addEventListener("click", async () => {
-      const fullText = buildFullShareMessage();
       try {
-        await navigator.clipboard.writeText(fullText);
-        const original = copyBtn.textContent;
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyBtn.textContent = original;
-        }, 1800);
-      } catch (err) {
-        alert("Could not copy automatically. Please select and copy the text box.");
+        await navigator.clipboard.writeText(captionOutput.textContent);
+        toastMsg.textContent = "Copied! Ready to paste on WhatsApp, X, or TikTok.";
+      } catch {
+        toastMsg.textContent = "Select the text above to copy.";
       }
+      setTimeout(() => {
+        toastMsg.textContent = "";
+      }, 3000);
     });
 
-    whatsappBtn.addEventListener("click", () => {
-      const fullText = buildFullShareMessage();
-      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    });
-
-    // Initial render on page load
-    updateCalculatorAndCaption();
+    renderCaption();
   </script>
 </body>
 </html>
