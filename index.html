@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KoboStretch — Naira Smart Utility</title>
+  <meta name="description" content="Split cash cleanly, spot cheap data & street food rates, and share quick money wins." />
+  <style>
+    :root {
+      --bg-page: #0b120f;
+      --bg-hero-top: #1a2e25;
+      --bg-hero-bot: #161d17;
+      --bg-card: #131e19;
+      --bg-input: #182620;
+      --bg-dashed: #0e1713;
+      --border-subtle: #23362e;
+      --border-dashed: #2d463b;
+      --emerald: #10b981;
+      --emerald-hover: #0ea572;
+      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --text-primary: #ffffff;
+      --text-body: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dark-btn: #041b11;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 32px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(155deg, var(--bg-hero-top) 0%, var(--bg-hero-bot) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px 20px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background-color: var(--emerald-tint);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Navigation Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--text-dark-btn);
+      font-weight: 700;
+    }
+
+    /* Main Panel Card */
+    .panel {
+      display: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      margin: 0 0 16px 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .select-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .select-wrap::after {
+      content: "⌄";
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-58%);
+      color: #d1d5db;
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      appearance: none;
+      background-color: var(--bg-input);
+      border: 1px solid #283e34;
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 15px;
+      padding: 13px 14px;
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: #6b7280;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Dashed Preview / Result Box */
+    .dashed-box {
+      background-color: var(--bg-dashed);
+      border: 1.5px dashed var(--border-dashed);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      background-color: var(--emerald);
+      color: var(--text-dark-btn);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: var(--bg-input);
+      color: var(--text-body);
+      border: 1px solid #283e34;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.99);
+    }
+
+    /* Split Cash Breakdown Specifics */
+    .daily-highlight {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1f3129;
+    }
+
+    .daily-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .daily-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 14px;
+    }
+
+    .split-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .split-row span:last-child {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Data & Food Filter Pills */
+    .sub-filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .filter-chip {
+      background-color: var(--bg-input);
+      border: 1px solid #283e34;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background-color: var(--emerald-tint);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .deal-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #1f3129;
+    }
+
+    .deal-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .deal-item:first-child {
+      padding-top: 0;
+    }
+
+    .deal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .deal-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text-primary);
+    }
+
+    .deal-price {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--emerald);
+    }
+
+    .deal-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Viral Post Specifics */
+    .caption-preview {
+      margin: 0 0 16px 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-body);
+    }
+
+    .hashtag-preview {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #d1d5db;
+      word-spacing: 3px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <!-- Hero Header -->
+    <header class="hero-card">
+      <div class="pill-badge">Naira Smart Utility</div>
+      <h1 class="hero-title">KoboStretch</h1>
+      <p class="hero-subtitle">Split cash cleanly, spot cheap data &amp; street food rates, and share quick money wins.</p>
+    </header>
+
+    <!-- 3-Tab Navigation -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="split-panel" role="tab" aria-selected="true">Split My Cash</button>
+      <button class="tab-btn" data-tab="deals-panel" role="tab" aria-selected="false">Data &amp; Food</button>
+      <button class="tab-btn" data-tab="viral-panel" role="tab" aria-selected="false">Viral Post</button>
+    </nav>
+
+    <!-- TAB 1: SPLIT MY CASH -->
+    <section id="split-panel" class="panel active">
+      <h2 class="panel-title">Smart Cash Splitter</h2>
+
+      <div class="input-row">
+        <div>
+          <label for="cash-amount" class="field-label">Total Cash (₦)</label>
+          <input id="cash-amount" class="form-input" type="number" inputmode="numeric" value="15000" min="500" step="500" />
+        </div>
+        <div>
+          <label for="cash-days" class="field-label">Days to Last</label>
+          <input id="cash-days" class="form-input" type="number" inputmode="numeric" value="5" min="1" max="31" />
+        </div>
+      </div>
+
+      <label for="split-mode" class="field-label">Survival Mode</label>
+      <div class="select-wrap">
+        <select id="split-mode" class="form-select">
+          <option value="balanced">Balanced (50% Food/Data • 30% Transport • 20% Lock)</option>
+          <option value="strict">Strict Sapa Shield (45% Survival • 25% Transport • 30% Lock)</option>
+          <option value="commuter">Heavy Commute (35% Food/Data • 50% Transport • 15% Lock)</option>
+        </select>
+      </div>
+
+      <div class="dashed-box">
+        <div class="daily-highlight">
+          <div class="daily-label">Safe Daily Spend Limit</div>
+          <div id="daily-limit-val" class="daily-amount">₦2,400 / day</div>
+        </div>
+        <div class="split-row">
+          <span>Food &amp; Data Bucket</span>
+          <span id="food-bucket-val">₦7,500</span>
+        </div>
+        <div class="split-row">
+          <span>Transport &amp; Logistics</span>
+          <span id="transport-bucket-val">₦4,500</span>
+        </div>
+        <div class="split-row">
+          <span>Locked Emergency / Savings</span>
+          <span id="lock-bucket-val">₦3,000</span>
+        </div>
+      </div>
+
+      <button id="copy-plan-btn" class="btn-primary" type="button">Copy Budget Plan</button>
+    </section>
+
+    <!-- TAB 2: DATA & FOOD -->
+    <section id="deals-panel" class="panel">
+      <h2 class="panel-title">Cheap Data &amp; Food Radar</h2>
+
+      <div class="sub-filter-row">
+        <button class="filter-chip active" data-filter="all" type="button">All Deals</button>
+        <button class="filter-chip" data-filter="data" type="button">Data Hacks</button>
+        <button class="filter-chip" data-filter="food" type="button">Street Food</button>
+      </div>
+
+      <div id="deals-list" class="dashed-box"></div>
+
+      <button id="copy-deal-tip-btn" class="btn-secondary" type="button">Copy Top Money-Saver Tip</button>
+    </section>
+
+    <!-- TAB 3: VIRAL POST (VIRAL BUDGET TIP GENERATOR) -->
+    <section id="viral-panel" class="panel">
+      <h2 class="panel-title">Viral Budget Tip Generator</h2>
+
+      <label for="viral-angle" class="field-label">Pick an Angle</label>
+      <div class="select-wrap">
+        <select id="viral-angle" class="form-select">
+          <option value="survival">End-of-Week Survival</option>
+          <option value="split">Smart Cash Splitting</option>
+          <option value="data">Cheap Data Hacks</option>
+          <option value="food">Street Food &amp; Chow Math</option>
+        </select>
+      </div>
+
+      <label for="viral-topic" class="field-label">Custom Topic or Amount (Optional)</label>
+      <input
+        id="viral-topic"
+        class="form-input"
+        type="text"
+        placeholder="e.g., ₦15,000, MTN 2GB, or Amala"
+        style="margin-bottom: 16px;"
+      />
+
+      <div class="dashed-box">
+        <p id="viral-caption" class="caption-preview"></p>
+        <p id="viral-hashtags" class="hashtag-preview"></p>
+      </div>
+
+      <button id="copy-caption-btn" class="btn-primary" type="button">Copy Caption</button>
+      <button id="shuffle-caption-btn" class="btn-secondary" type="button">Shuffle Another Line</button>
+    </section>
+
+    <footer class="footer-note">Built for smart Naira stretching • KoboStretch</footer>
+  </main>
+
+  <script>
+    (function () {
+      /* -----------------------------
+         1. TAB SWITCHING LOGIC
+      ------------------------------ */
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-tab");
+
+          tabButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          panels.forEach((p) => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
+
+      /* -----------------------------
+         2. SPLIT MY CASH LOGIC
+      ------------------------------ */
+      const amountInput = document.getElementById("cash-amount");
+      const daysInput = document.getElementById("cash-days");
+      const modeSelect = document.getElementById("split-mode");
+
+      const dailyValEl = document.getElementById("daily-limit-val");
+      const foodValEl = document.getElementById("food-bucket-val");
+      const transportValEl = document.getElementById("transport-bucket-val");
+      const lockValEl = document.getElementById("lock-bucket-val");
+      const copyPlanBtn = document.getElementById("copy-plan-btn");
+
+      const modeRatios = {
+        balanced: { food: 0.50, transport: 0.30, lock: 0.20 },
+        strict: { food: 0.45, transport: 0.25, lock: 0.30 },
+        commuter: { food: 0.35, transport: 0.50, lock: 0.15 }
+      };
+
+      function formatNaira(num) {
+        return "₦" + Math.round(num).toLocaleString("en-NG");
+      }
+
+      function calculateSplit() {
+        const total = Math.max(0, parseFloat(amountInput.value) || 0);
+        const days = Math.max(1, parseInt(daysInput.value, 10) || 1);
+        const ratio = modeRatios[modeSelect.value] || modeRatios.balanced;
+
+        const foodCash = total * ratio.food;
+        const transportCash = total * ratio.transport;
+        const lockCash = total * ratio.lock;
+        const spendable = foodCash + transportCash;
+        const dailyCap = spendable / days;
+
+        dailyValEl.textContent = `${formatNaira(dailyCap)} / day`;
+        foodValEl.textContent = formatNaira(foodCash);
+        transportValEl.textContent = formatNaira(transportCash);
+        lockValEl.textContent = formatNaira(lockCash);
+      }
+
+      amountInput.addEventListener("input", calculateSplit);
+      daysInput.addEventListener("input", calculateSplit);
+      modeSelect.addEventListener("change", calculateSplit);
+
+      copyPlanBtn.addEventListener("click", () => {
+        const summary = [
+          `KoboStretch Cash Plan (${formatNaira(parseFloat(amountInput.value) || 0)} for ${daysInput.value || 1} days):`,
+          `• Safe Daily Cap: ${dailyValEl.textContent}`,
+          `• Food & Data: ${foodValEl.textContent}`,
+          `• Transport: ${transportValEl.textContent}`,
+          `• Locked Savings: ${lockValEl.textContent}`,
+          `#KoboStretch #NairaSmart`
+        ].join("\n");
+
+        copyToClipboard(summary, copyPlanBtn, "Copy Budget Plan");
+      });
+
+      /* -----------------------------
+         3. DATA & FOOD RADAR LOGIC
+      ------------------------------ */
+      const dealsData = [
+        {
+          type: "data",
+          name: "MTN Pulse / Night & Hourly Bundles",
+          price: "₦250 – ₦500",
+          desc: "Dial *406# or check myMTN App 'Hot Deals' for heavy night/hourly downloads instead of burning main data."
+        },
+        {
+          type: "data",
+          name: "Airtel Trybe & Binge Deals",
+          price: "₦500 – ₦1,500",
+          desc: "Dial *312# → Special Offers to unlock discounted multi-GB bundles tailored to your SIM."
+        },
+        {
+          type: "data",
+          name: "Glo Mega / Campus Data Value",
+          price: "₦1,000 – ₦2,500",
+          desc: "Best raw GB-per-Naira ratio for heavy streaming and large file downloads via *312#."
+        },
+        {
+          type: "food",
+          name: "Local Buka Combo (Swallow / Rice + Protein)",
+          price: "₦1,200 – ₦2,000",
+          desc: "Walk-in neighborhood spots give 2x the portion of food delivery apps with zero delivery or packaging fees."
+        },
+        {
+          type: "food",
+          name: "Evening Bole, Roasted Plantain & Beans",
+          price: "₦800 – ₦1,500",
+          desc: "High-calorie, filling street meal that keeps evening food spend under control."
+        }
+      ];
+
+      const dealsListEl = document.getElementById("deals-list");
+      const filterChips = document.querySelectorAll(".filter-chip");
+      const copyDealTipBtn = document.getElementById("copy-deal-tip-btn");
+
+      function renderDeals(filter = "all") {
+        const filtered = filter === "all"
+          ? dealsData
+          : dealsData.filter((item) => item.type === filter);
+
+        dealsListEl.innerHTML = filtered
+          .map(
+            (item) => `
+            <div class="deal-item">
+              <div class="deal-header">
+                <span class="deal-name">${item.name}</span>
+                <span class="deal-price">${item.price}</span>
+              </div>
+              <p class="deal-desc">${item.desc}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          filterChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          renderDeals(chip.getAttribute("data-filter"));
+        });
+      });
+
+      copyDealTipBtn.addEventListener("click", () => {
+        const tip = "KoboStretch Tip: Dial *312# (MTN/Airtel/Glo) for personalized SIM offers and skip delivery app markups by buying street food direct. #KoboStretch #MoneyTipsNG";
+        copyToClipboard(tip, copyDealTipBtn, "Copy Top Money-Saver Tip");
+      });
+
+      /* -----------------------------
+         4. VIRAL BUDGET TIP GENERATOR
+      ------------------------------ */
+      const viralBank = {
+        survival: {
+          fallbackTopic: "₦15,000",
+          captions: [
+            "If you have {topic} for 5 days, spending ₦6,000 on day one is not confidence—it's a plot twist. Cap daily food & transport first.",
+            "Stretching {topic} till Friday requires strategy, not vibes. Lock your transport fare first before touching cravings.",
+            "Sapa starts the exact minute you stop tracking small transfers out of your {topic}. Set a daily limit and stick to it."
+          ],
+          hashtags: ["#KoboStretch", "#MoneyTipsNG"]
+        },
+        split: {
+          fallbackTopic: "your next alert",
+          captions: [
+            "Before touching {topic}, divide it into 3 buckets: Food & Data, Transport, and Locked Savings. Unbudgeted cash vanishes by Tuesday.",
+            "The secret to surviving the week with {topic} is giving every naira a job before you step outside your gate.",
+            "Leaving {topic} in one spending account is a trap. Split it cleanly on day one so Friday won't humble you."
+          ],
+          hashtags: ["#KoboStretch", "#SplitMyCash", "#NairaSmart"]
+        },
+        data: {
+          fallbackTopic: "mobile data",
+          captions: [
+            "Stop letting background app updates chew your {topic} in 48 hours. Turn on Low Data Mode and check *312# special offers first.",
+            "Paying full price for {topic} when cheaper night or pulse bundles exist is voluntary taxation. Compare rates before recharging.",
+            "A smart KoboStretcher never buys {topic} blindly—always calculate the GB-per-Naira value before hitting pay."
+          ],
+          hashtags: ["#KoboStretch", "#CheapDataNG", "#DataHacksNG"]
+        },
+        food: {
+          fallbackTopic: "street food",
+          captions: [
+            "Ordering food delivery twice a day will quietly drain your account. Knowing solid {topic} spots around you saves thousands weekly.",
+            "Smart eating isn't starving—it's getting clean {topic} portions without paying 'aesthetic packaging' and rider taxes.",
+            "If {topic} is eating 60% of your weekly budget, set a daily meal cap today and protect your savings."
+          ],
+          hashtags: ["#KoboStretch", "#StreetFoodNG", "#ChopSmart"]
+        }
+      };
+
+      const viralAngleSelect = document.getElementById("viral-angle");
+      const viralTopicInput = document.getElementById("viral-topic");
+      const viralCaptionEl = document.getElementById("viral-caption");
+      const viralHashtagsEl = document.getElementById("viral-hashtags");
+      const copyCaptionBtn = document.getElementById("copy-caption-btn");
+      const shuffleCaptionBtn = document.getElementById("shuffle-caption-btn");
+
+      let captionIndex = 0;
+
+      function toHashtag(str) {
+        const cleaned = str.trim();
+        if (!cleaned) return "";
+        const camel = cleaned
+          .replace(/[^a-zA-Z0-9\s]/g, "")
+          .split(/\s+/)
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join("");
+        return camel ? `#${camel}` : "";
+      }
+
+      function renderViralTip(shuffle = false) {
+        const angle = viralAngleSelect.value;
+        const entry = viralBank[angle] || viralBank.survival;
+
+        if (shuffle && entry.captions.length > 1) {
+          let nextIdx;
+          do {
+            nextIdx = Math.floor(Math.random() * entry.captions.length);
+          } while (nextIdx === captionIndex);
+          captionIndex = nextIdx;
+        } else {
+          captionIndex = 0;
+        }
+
+        const customVal = viralTopicInput.value.trim();
+        const topicToUse = customVal || entry.fallbackTopic;
+        const finalCaption = entry.captions[captionIndex].replace("{topic}", topicToUse);
+
+        const dynamicTag = toHashtag(customVal);
+        const tagsList = dynamicTag ? [...entry.hashtags, dynamicTag] : entry.hashtags;
+
+        viralCaptionEl.textContent = finalCaption;
+        viralHashtagsEl.textContent = tagsList.join(" ");
+      }
+
+      viralAngleSelect.addEventListener("change", () => renderViralTip(false));
+      viralTopicInput.addEventListener("input", () => renderViralTip(false));
+      shuffleCaptionBtn.addEventListener("click", () => renderViralTip(true));
+
+      copyCaptionBtn.addEventListener("click", () => {
+        const fullPost = `${viralCaptionEl.textContent}\n\n${viralHashtagsEl.textContent}`;
+        copyToClipboard(fullPost, copyCaptionBtn, "Copy Caption");
+      });
+
+      /* -----------------------------
+         5. MOBILE-SAFE CLIPBOARD HELPER
+      ------------------------------ */
+      async function copyToClipboard(text, btnElement, defaultLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        btnElement.textContent = "Copied!";
+        setTimeout(() => {
+          btnElement.textContent = defaultLabel;
+        }, 1500);
+      }
+
+      // Initialize all views
+      calculateSplit();
+      renderDeals("all");
+      renderViralTip(false);
+    })();
+  </script>
+</body>
+</html>
